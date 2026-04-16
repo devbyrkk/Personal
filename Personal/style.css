@@ -1,0 +1,214 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+/* LOADER */
+#loader {
+  height: 100vh;
+
+  /* 🖼️ BACKGROUND IMAGE */
+  background: url('bg.jpg') no-repeat center center/cover;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  position: relative;
+}
+
+#bgVideo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  filter: blur(6px) brightness(0.7); /* 👈 blur + dark */
+
+  transform: scale(1.1); /* 👈 prevents edges showing after blur */
+
+  z-index: 0;
+}
+
+.intro-box {
+  text-align: center;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  position: relative;
+  z-index: 1;
+}
+.profile {
+  width: 50vw;              /* covers half screen width */
+  max-width: 420px;        /* prevents too big on desktop */
+  height: auto;
+  aspect-ratio: 1 / 1;     /* perfect square */
+  object-fit: cover;
+
+  border-radius: 35px;     /* smooth iPhone-style corners */
+  margin-bottom: 20px;
+
+  border: none;            /* ❌ removes any stroke */
+
+  /* 🔥 soft shadow behind */
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+
+  transition: all 0.4s ease;
+}
+
+/* ✨ GOLD GLOW EFFECT */
+.profile:hover,
+.profile:active {
+  transform: scale(1.03);
+
+  /* ✨ golden glow */
+  box-shadow:
+    0 0 25px rgba(255, 215, 0, 0.8),
+    0 0 60px rgba(255, 215, 0, 0.6),
+    0 25px 60px rgba(0, 0, 0, 0.7);
+}
+
+/* BUTTON */
+#enterBtn {
+  padding: 12px 25px;
+  font-size: 16px;
+  border: none;
+  background: rgb(255, 234, 43);
+  color: rgb(255, 255, 255);
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#enterBtn:hover {
+  background: rgb(140, 255, 45);
+  transform: scale(1.05);
+}
+
+/* MAIN */
+.hidden {
+  display: none;
+}
+
+/* CURSOR CANVAS */
+#cursorCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* blinking cursor effect */
+.typing::after {
+  content: "|";
+  margin-left: 5px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 50%, 100% { opacity: 1; }
+  25%, 75% { opacity: 0; }
+}
+
+
+#main {
+  height: 100vh;
+  background: #f4f1ec;
+  position: relative;
+  overflow: hidden;
+}
+
+#musicControl {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 22px;
+  cursor: pointer;
+  z-index: 5;
+}
+
+/* TREE */
+.tree {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 180px;
+  height: 100%;
+  background: url('tree.png') no-repeat left center;
+  background-size: cover;
+  z-index: 0;
+}
+
+/* PETALS */
+.petals {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.petal {
+  position: absolute;
+  background: pink;
+  border-radius: 50% 50% 50% 0;
+  opacity: 0.8;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-10px) translateX(0); }
+  100% { transform: translateY(100vh) translateX(120px); }
+}
+
+/* WALL */
+.wall {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+
+/* BIGGER PHOTOS */
+.photo {
+  position: absolute;
+  width: 180px;
+  border: 6px solid white;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+}
+
+/* POSITIONS */
+.p1 { top: 10%; left: 20%; transform: rotate(-10deg); }
+.p2 { top: 55%; left: 15%; transform: rotate(8deg); }
+.p3 { top: 25%; left: 60%; transform: rotate(-5deg); }
+.p4 { top: 65%; left: 70%; transform: rotate(12deg); }
+
+/* BIGGER NOTES */
+.note {
+  position: absolute;
+  background: #fff8a6;
+  padding: 15px;
+  font-size: 16px;
+  box-shadow: 3px 3px 8px rgba(0,0,0,0.3);
+}
+
+.n1 { top: 15%; left: 45%; }
+.n2 { top: 60%; left: 40%; }
+.n3 { top: 40%; left: 75%; }
+.n4 { top: 90%; left: 20%; }
+
+/* MUSIC TEXT */
+#musicPrompt {
+  position: absolute;
+  bottom: 20px;
+  width: 100%;
+  text-align: center;
+}
